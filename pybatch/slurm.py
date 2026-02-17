@@ -5,19 +5,19 @@ from .base import BaseEngine
 
 
 #SBATCH --mem={memory_gb}G # TODO add this back
+#module load {modules}
 
 SLURM_TEMPLATE = """#!/bin/bash
 #SBATCH --job-name={job_name}
 #SBATCH --output={log_dir}/{log_prefix}_%A_%a.out
-#SBATCH --error={log_dir}/{log_prefix}_%A_%a.err
+#SBATCH --error={log_dir}/{log_prefix}_%A_%a.out
 #SBATCH --time={jobtime}
 #SBATCH --cpus-per-task={n_cpu_per_job}
 #SBATCH --array=1-{n_subjobs}
 #SBATCH --chdir={savepath}
 {partition_line}{gpu_line}{dependency_line}
 
-source $HOME/.bash_profile
-module load {modules}
+source $HOME/.bashrc
 conda activate {conda_env}
 
 echo "Job ID:        $SLURM_JOB_ID"
