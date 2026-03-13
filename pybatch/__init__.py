@@ -4,3 +4,6 @@ from .cli import *
 from .parse import *
 from .parameters import *
 from .univa_grid_engine import *
+from .factory import *
+from .slurm import *
+from .uge import *
